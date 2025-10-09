@@ -21,7 +21,7 @@ func TestACP(t *testing.T) {
 }
 
 func TestIPR(t *testing.T) {
-	msg := "Pos: (21, 14, 4821, 1), AssigId: 00000000, TuType: 00, Height: 0, WidthRight: 0, WidthLeft: 0, LengthFront: 0, LengthBack: 0, Weight: 0000000, Tunnel: 0, Runner: 0, TuIdP: 1, TuId:                   , ScanErr: 000, LabelLength: 105, Label: 91018739113100012507210274144895"
+	msg := "Pos: (21, 115, 4621, 1), AssigId: 00000000, TuType: 00, Height: 0, WidthRight: 0, WidthLeft: 0, LengthFront: 0, LengthBack: 0, Weight: 0000000, Tunnel: 0, Runner: 0, TuIdP: 1, TuId:                   , ScanErr: 000, LabelLength: 105, Label: HTTPS://Y2WM.CN/99.1000.1/AC30018731131000169010280187390202508010318380614C01308534400002GU8A4T8GTZU4P5C"
 	var h = &HtgmIPR{}
 	NewProtocols(h, msg)
 	utils.StructToMap(h)

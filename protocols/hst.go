@@ -67,7 +67,7 @@ type HstCSR struct {
 	CraneAislePosition string `json:"craneAislePosition"`
 	RearFork           string `json:"rearFork"`
 	FrontFork          string `json:"frontFork"`
-	CurrentAisle       string `json:"currentAisle"`
+	CurrentAisle       int    `json:"currentAisle"`
 	ReturnCode         string `json:"returnCode"`
 }
 
@@ -81,7 +81,7 @@ func (h *HstCSR) Parse(msg string) error {
 	h.CraneAislePosition = result[3]
 	h.RearFork = result[4]
 	h.FrontFork = result[5]
-	h.CurrentAisle = result[6]
+	h.CurrentAisle = utils.StringToInt(result[6])
 	h.ReturnCode = result[7]
 	return nil
 }
