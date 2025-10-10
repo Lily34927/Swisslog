@@ -351,7 +351,7 @@ func (h *HtgmPOR) Parse(msg string) error {
 
 // SDI协议
 type HtgmSDI struct {
-	HostBitNo string `json:"hostBitNo"`
+	HostBitNo int    `json:"hostBitNo"`
 	Value     int    `json:"value"`
 	ErrCode   string `json:"errCode"`
 }
@@ -362,7 +362,7 @@ func (h *HtgmSDI) Parse(msg string) error {
 		return err
 	}
 
-	h.HostBitNo = results["HostBitNo"]
+	h.HostBitNo = utils.StringToInt(results["HostBitNo"])
 	h.Value = utils.StringToInt(results["Value"])
 	h.ErrCode = results["ErrCode"]
 	return nil

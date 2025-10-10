@@ -122,6 +122,7 @@ func TestSDI(t *testing.T) {
 	msg := "HostBitNo: 0003, Value: 1, ErrCode: 000"
 	var h = &HtgmSDI{}
 	NewProtocols(h, msg)
+	utils.StructToMap(h)
 }
 
 func TestSDO(t *testing.T) {
