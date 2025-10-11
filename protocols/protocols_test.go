@@ -116,6 +116,7 @@ func TestPOR(t *testing.T) {
 	msg := "Pos: (11, 123, 4263, 1), AssigId: 06191855, TuType: 01, Load Info: 1, Dst: 111254268001, rCode: 000, TuIdP: 1, TuId: E045EE0004206203"
 	var h = &HtgmPOR{}
 	NewProtocols(h, msg)
+	utils.StructToMap(h)
 }
 
 func TestSDI(t *testing.T) {

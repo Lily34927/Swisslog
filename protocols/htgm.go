@@ -11,7 +11,7 @@ type HtgmARQ struct {
 	Src         string `json:"src"`
 	Dst         string `json:"dst"`
 	AssigId     string `json:"assigId"`
-	TuType      string `json:"tuType"`
+	TuType      int    `json:"tuType"`
 	IoData      int    `json:"ioData"`
 	TuIdPresent bool   `json:"tuIdPresent"`
 	TuId        string `json:"tuId"`
@@ -26,7 +26,7 @@ func (h *HtgmARQ) Parse(msg string) error {
 	h.Src = utils.ParsePosition(results["Src"])
 	h.Dst = utils.ParsePosition(results["Dst"])
 	h.AssigId = results["AssigId"]
-	h.TuType = results["TuType"]
+	h.TuType = utils.StringToInt(results["TuType"])
 	h.IoData = utils.StringToInt(results["IoData"])
 	h.TuIdPresent = utils.StringToBool(results["TuIdPresent"])
 	h.TuId = results["TuId"]
@@ -56,7 +56,7 @@ func (h *HtgmACP) Parse(msg string) error {
 type HtgmIPR struct {
 	Pos         string `json:"position"`    // 工位
 	AssigId     string `json:"assigId"`     // 事务ID
-	TuType      string `json:"tyType"`      // 类型
+	TuType      int    `json:"tyType"`      // 类型
 	Height      string `json:"height"`      // 件烟箱的基础信息，高度
 	WidthRight  string `json:"widthRight"`  // 件烟箱的基础信息，右宽度
 	WidthLeft   string `json:"widthLeft"`   // 件烟箱的基础信息，左宽度
@@ -80,7 +80,7 @@ func (h *HtgmIPR) Parse(msg string) error {
 
 	h.Pos = utils.ParsePosition(results["Pos"])
 	h.AssigId = results["AssigId"]
-	h.TuType = results["TuType"]
+	h.TuType = utils.StringToInt(results["TuType"])
 	h.Height = results["Height"]
 	h.WidthRight = results["WidthRight"]
 	h.WidthLeft = results["WidthLeft"]
@@ -324,7 +324,7 @@ func (h *HtgmMSG010) Parse(msg string) error {
 type HtgmPOR struct {
 	Pos      string `json:"position"` // 工位
 	AssigId  string `json:"assigId"`
-	TuType   string `json:"tuType"`
+	TuType   int    `json:"tuType"`
 	LoadInfo string `json:"loadInfo"` // 注意
 	Dst      string `json:"dst"`
 	RCode    string `json:"RCode"` // 注意
@@ -340,7 +340,7 @@ func (h *HtgmPOR) Parse(msg string) error {
 
 	h.Pos = utils.ParsePosition(results["Pos"])
 	h.AssigId = results["AssigId"]
-	h.TuType = results["TuType"]
+	h.TuType = utils.StringToInt(results["TuType"])
 	h.LoadInfo = results["Load Info"]
 	h.Dst = results["Dst"]
 	h.RCode = results["rCode"]
