@@ -102,7 +102,7 @@ type HtgmMSGOUT struct {
 	MsgNumber string   `json:"msgNumber"`
 	Pos       string   `json:"position"` // 1~12位：码垛通道末尾工位
 	Dst       string   `json:"dst"`      // 13~24位：对应的目标码垛工位
-	IsLast    bool     `json:"isLast"`   // 25位：是否最后一次码垛
+	IsLast    string   `json:"isLast"`   // 25位：是否最后一次码垛
 	BoxCount  int      `json:"boxCount"` // 26位：本次码垛的箱的数量(1~3)
 	BoxIDs    []string `json:"boxIDs"`   // 件烟箱ID清单(32位)，最多3个，最少1个，用分号分隔
 }
@@ -117,7 +117,7 @@ func (h *HtgmMSGOUT) Parse(msg string) error {
 	h.MsgNumber = results["MsgNumber"]
 	h.Pos = label[0:12]
 	h.Dst = label[12:24]
-	h.IsLast = utils.StringToBool(label[24:25])
+	h.IsLast = label[24:25]
 	h.BoxCount = utils.StringToInt(label[25:26])
 	h.BoxIDs = strings.Split(strings.TrimSpace(label[26:]), ";")
 	return nil
